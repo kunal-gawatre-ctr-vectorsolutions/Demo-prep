@@ -1,0 +1,21 @@
+/* Urgency colours from the design standard. E1 uses these for days left. */
+:root {
+  --urgency-neutral: #4b5563;  /* more than 30 days */
+  --urgency-warning: #b45309;  /* 8 to 30 days */
+  --urgency-critical: #b91c1c; /* 7 days or fewer, or lapsed */
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #111827;
+  background: #f9fafb;
+}
+
+body { margin: 0; }
+.page { max-width: 960px; margin: 0 auto; padding: 24px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.topbar h1 { font-size: 1.4rem; margin: 0; }
+.switcher { display: flex; gap: 8px; align-items: center; }
+.switcher select { padding: 6px 8px; font-size: 1rem; }
+.who { margin: 16px 0; }
+.error { color: var(--urgency-critical); }
+.slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.slot { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; }
+.slot h2 { font-size: 1.05rem; margin-top: 0; }

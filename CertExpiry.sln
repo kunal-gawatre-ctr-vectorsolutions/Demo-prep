@@ -1,0 +1,36 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{909A2FAD-40D5-479D-8533-DE58869D42DB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CertExpiry.Api", "src\CertExpiry.Api\CertExpiry.Api.csproj", "{520019B8-0CC7-4298-8A36-76488D61BA1F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{8125D3BE-EBBB-49BE-9EE1-F34C85508BC6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CertExpiry.Api.Tests", "tests\CertExpiry.Api.Tests\CertExpiry.Api.Tests.csproj", "{3860FA39-DD83-456E-938E-7A6974498644}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{520019B8-0CC7-4298-8A36-76488D61BA1F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{520019B8-0CC7-4298-8A36-76488D61BA1F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{520019B8-0CC7-4298-8A36-76488D61BA1F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{520019B8-0CC7-4298-8A36-76488D61BA1F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3860FA39-DD83-456E-938E-7A6974498644}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3860FA39-DD83-456E-938E-7A6974498644}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3860FA39-DD83-456E-938E-7A6974498644}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3860FA39-DD83-456E-938E-7A6974498644}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{520019B8-0CC7-4298-8A36-76488D61BA1F} = {909A2FAD-40D5-479D-8533-DE58869D42DB}
+		{3860FA39-DD83-456E-938E-7A6974498644} = {8125D3BE-EBBB-49BE-9EE1-F34C85508BC6}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,17 @@
+# .NET
+bin/
+obj/
+*.db
+*.db-shm
+*.db-wal
+TestResults/
+.vs/
+*.user
+
+# Node
+node_modules/
+dist/
+playwright-report/
+test-results/
+
+# Worktrees created during execution sit next to the repo, not inside it.
