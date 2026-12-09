@@ -1,6 +1,6 @@
 # Certification Expiry sandbox
 
-Starter repo for the 3-hour agentic workflow dry run. It builds the slice in `docs/decisions.md` from the PRD in `docs/prd/02-prd.md`.
+Starter repo for the 3-hour agentic workflow dry run. It builds the slice in `docs/decisions.md` from the PRD in `docs/prd/02-prd-official-template.md`.
 
 ## Before the clock starts
 

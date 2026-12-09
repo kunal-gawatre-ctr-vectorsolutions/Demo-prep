@@ -3,7 +3,7 @@
 Sandbox repo for a 3-hour dry run of the agentic initiative workflow. The feature is fictional (Acme Learn). Nothing here ships.
 
 ## Read first
-- PRD: `docs/prd/02-prd.md`
+- PRD: `docs/prd/02-prd-official-template.md`
 - Decisions and today's slice: `docs/decisions.md`. If a decision is still PROPOSED, ask before building on it.
 - Only build E1, E2 and (stretch) E3. Everything else in the PRD is out of scope today.
 

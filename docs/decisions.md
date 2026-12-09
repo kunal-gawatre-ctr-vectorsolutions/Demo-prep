@@ -1,19 +1,19 @@
 # Decisions for the 3-hour dry run
 
-Status: **PROPOSED**. Confirm or change each one in the 0:25 open-items slot, then change its status to DECIDED. Each references the open question it closes in `docs/prd/02-prd.md`, Section 6.
+Status: **PROPOSED**. Confirm or change each one in the 0:25 open-items slot, then change its status to DECIDED. Each references the open question it closes in the Decisions table of `docs/prd/02-prd-official-template.md`.
 
 ## Today's slice
 
-| Epic | PRD use case | Flag | In today's run |
+| Epic | PRD user story | Flag | In today's run |
 |---|---|---|---|
-| E1 Learner expiry view | 1 | `learnerExpiryView` | Yes |
-| E2 Admin reminder settings | 4 | `adminReminderSettings` | Yes |
-| E3 Reminder rules: which reminders show on the dashboard (60, 30, 7 days) | 2 | `reminderRules` | Stretch |
-| Manager digest, email and SMS | 3 | — | No: out of scope (2026-12-09) |
+| E1 Learner expiry view | US-1 | `learnerExpiryView` | Yes |
+| E2 Admin reminder settings | US-4 | `adminReminderSettings` | Yes |
+| E3 Reminder rules: which reminders show on the dashboard (60, 30, 7 days) | US-2 | `reminderRules` | Stretch |
+| Manager digest, email and SMS | US-3 (removed) | — | No: out of scope (2026-12-09) |
 
 ## Decisions
 
-| # | Question (PRD Section 6) | Proposed decision | Status |
+| # | Question (PRD Decisions) | Proposed decision | Status |
 |---|---|---|---|
 | 1 | Time zone basis for "days left" | Count days in the organization's time zone (`Organization.TimeZoneId`). A certification is valid through the end of its expiry day. Use `OrgClock.Today(timeProvider, tz)`. | PROPOSED |
 | 2 | Fallback when a certification type has no linked renewal course | Hide the Renew button and show "Contact your training admin to renew." | PROPOSED |
@@ -38,4 +38,4 @@ Other users: **Ben (4)** has nothing expiring within 90 days (the "nothing expir
 
 ## Parked
 
-Everything else in PRD Section 6 is parked for this run, with the reason "not needed for E1, E2 or E3".
+Every other item in the PRD Decisions table is parked for this run, with the reason "not needed for E1, E2 or E3".

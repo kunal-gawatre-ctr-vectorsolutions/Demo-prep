@@ -1,6 +1,6 @@
 # Prototype brief: Certification Expiry Reminders (Stage 4)
 
-Source: `docs/prd/02-prd.md` (v1.1), `docs/decisions.md`, urgency tokens in `web/src/styles.css`.
+Source: `docs/prd/02-prd-official-template.md`, `docs/decisions.md`, urgency tokens in `web/src/styles.css`.
 
 **Scope change 2026-12-09:** no email or SMS. Reminders show on the learner dashboard only, and the expiry view is the notification. The manager digest is dropped. This brief now has 3 screens and no emails.
 
@@ -8,7 +8,7 @@ Note: the Guide refers to a lean PRD and a wireframe brief that are not in this 
 
 ## Prompt to give the UX tool
 
-> Read `docs/prd/02-prd.md`, `docs/decisions.md` and `web/src/styles.css`. Build a throwaway clickable prototype of the whole feature: the 3 screens below. Use the urgency colours from the CSS variables. Use the seed data in `docs/decisions.md` for every example. Do not add anything out of scope (PRD Section 2, Out of Scope), including email, SMS, push and any manager view. Where the brief and the PRD disagree, or the PRD is silent, list each conflict instead of choosing.
+> Read `docs/prd/02-prd-official-template.md`, `docs/decisions.md` and `web/src/styles.css`. Build a throwaway clickable prototype of the whole feature: the 3 screens below. Use the urgency colours from the CSS variables. Use the seed data in `docs/decisions.md` for every example. Do not add anything out of scope (the PRD "Not in scope" list), including email, SMS, push and any manager view. Where the brief and the PRD disagree, or the PRD is silent, list each conflict instead of choosing.
 
 ## Rules for the prototype
 - Throwaway: no backend, no real routing needed. Click-through only. Keep it in `docs/prototype/`, not under `src/` or `web/src/`.
@@ -44,7 +44,7 @@ Note: the Guide refers to a lean PRD and a wireframe brief that are not in this 
 Reminder email, manager weekly digest and admin email preview. Email, SMS and push are out of scope in the PRD.
 
 ## Known conflicts and open points to log in the Go Forward notes (`04-go-forward.md`)
-1. Whether a learner can dismiss a reminder is TBD in the PRD (use case 2).
+1. Whether a learner can dismiss a reminder is TBD in the PRD (FR-2, AC-2.4, decision 24).
 2. Reminder marker versus admin setting: a certification inside 60 days but of a type with reminders off shows no marker.
 3. The lean PRD and wireframe brief are missing from the repo, so the screen list is inferred.
 4. Time zone basis for "days left" is decision 1 (PROPOSED), so the day counts depend on it.
