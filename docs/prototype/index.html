@@ -44,13 +44,10 @@
   dt { color: #6b7280; } dd { margin: 0; }
   table { border-collapse: collapse; width: 100%; font-size: .9rem; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; }
-  .email { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; max-width: 560px; margin-top: 12px; }
-  .email header { background: #f3f4f6; padding: 10px 16px; font-size: .85rem; border-radius: 8px 8px 0 0; }
-  .email .body { padding: 16px; }
-  .email .band { height: 6px; border-radius: 3px; margin-bottom: 12px; background: currentColor; }
   .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: none; align-items: center; justify-content: center; padding: 16px; }
   .modal-bg.open { display: flex; }
   .modal { background: #fff; border-radius: 8px; padding: 16px; max-width: 600px; width: 100%; max-height: 90vh; overflow: auto; }
+  .chip { display: inline-block; margin-top: 4px; font-size: .8rem; font-weight: 600; border: 1px solid currentColor; border-radius: 10px; padding: 1px 8px; }
   .hidden { display: none; }
   @media (max-width: 560px) { .row { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; } }
 </style>
@@ -74,8 +71,6 @@
     <button data-view="s1">S1 Expiry view</button>
     <button data-view="s2">S2 Detail</button>
     <button data-view="s3">S3 Reminder settings</button>
-    <button data-view="e1">E-1 Reminder email</button>
-    <button data-view="e2">E-2 Manager digest</button>
     <button data-view="conf">Conflicts</button>
   </nav>
 
@@ -88,7 +83,7 @@
       <button data-state="loading" aria-pressed="false">Loading</button>
       <button data-state="error" aria-pressed="false">Error</button>
     </div>
-    <p class="muted">Expiring in the next 90 days, soonest first.</p>
+    <p class="muted">Expiring in the next 90 days, soonest first. A reminder chip shows at 60, 30 and 7 days for types with reminders turned on (see Reminder settings). There is no email or SMS.</p>
     <div id="s1-body"></div>
   </section>
 
@@ -107,48 +102,19 @@
     <div id="s3-body"></div>
   </section>
 
-  <!-- E-1 -->
-  <section id="e1" class="card" hidden>
-    <h2>Learner reminder email <span class="flag">E3 · reminderRules (rules only, not sent today)</span></h2>
-    <div class="states" role="group" aria-label="Reminder interval">
-      <button data-int="60" aria-pressed="false">60 days</button>
-      <button data-int="30" aria-pressed="true">30 days</button>
-      <button data-int="7" aria-pressed="false">7 days</button>
-    </div>
-    <div id="e1-body"></div>
-  </section>
-
-  <!-- E-2 -->
-  <section id="e2" class="card" hidden>
-    <h2>Manager weekly digest <span class="flag">parked · PRD use case 3</span></h2>
-    <div id="e2-body"></div>
-  </section>
-
   <section id="conf" class="card" hidden>
     <h2>Conflicts and open points seen while building this</h2>
     <ol>
-      <li><strong>S4 email preview</strong> (admin) is in the PRD (use case 4) but out of today's slice (decision 5). It is drawn here as a dialog from S3 and marked not in slice.</li>
-      <li><strong>Digest (E-2) and sending</strong> are parked, yet the guide asks for two emails.</li>
-      <li><strong>Reminder emails</strong> are E3 "rules only, no sending". The email is shown, but nothing sends today.</li>
-      <li><strong>Lean PRD and wireframe brief</strong> are not in the repo; screen list is inferred in <code>docs/prototype-brief.md</code>.</li>
-      <li><strong>Carl (deactivated)</strong> has a forklift expiring in 20 days under Maria. Digest shows him with a flag; PRD says whether deactivated learners appear is TBD.</li>
-      <li><strong>Dev (no manager)</strong> appears in no digest. PRD says where that goes is TBD.</li>
-      <li><strong>Digest scope</strong>: indirect reports not shown (PRD TBD).</li>
-      <li><strong>Same-day reminders</strong> for several certifications: one email per certification is drawn; combining is TBD.</li>
+      <li><strong>Scope change 2026-12-09:</strong> no email or SMS. Reminders show on the dashboard only; the expiry view (S1) is the notification. The manager digest is dropped. The email preview, reminder email and digest screens were removed from this prototype.</li>
+      <li><strong>Dismissing a reminder:</strong> PRD says whether a learner can dismiss one is TBD. The chip has no dismiss control here.</li>
+      <li><strong>Reminder chip vs. admin setting:</strong> the chip shows only for types with reminders on in S3 (Forklift, First Aid in the demo). Ladder Safety is inside 60 days but has reminders off, so it has no chip.</li>
+      <li><strong>Lean PRD and wireframe brief</strong> are not in the repo; the screen list is inferred in <code>docs/prototype-brief.md</code>.</li>
       <li><strong>"Days left" basis</strong> (decision 1) is PROPOSED. Counts here assume the org time zone and that a certification is valid through its expiry day.</li>
       <li><strong>Hazmat Awareness</strong> (no expiry date) is left out of S1 (decision 3, PROPOSED); no flag is shown.</li>
       <li><strong>Role gating:</strong> S3 is Training Admin only. Pick Tom to see it; other users see a no-access message.</li>
+      <li><strong>Deactivated learner (Carl):</strong> cannot sign in, so whether he still sees reminders is moot; PRD marks it TBD.</li>
     </ol>
   </section>
-</div>
-
-<!-- S4 preview dialog -->
-<div class="modal-bg" id="s4" role="dialog" aria-modal="true" aria-labelledby="s4-title">
-  <div class="modal">
-    <h2 id="s4-title">Email preview <span class="flag">S4 · not in today's slice (decision 5)</span></h2>
-    <div class="email" id="s4-email" style="max-width:none"></div>
-    <p><button class="btn secondary" id="s4-close">Close</button></p>
-  </div>
 </div>
 
 <script>
@@ -157,6 +123,7 @@ const d = (s) => (s ? new Date(s + "T00:00:00Z") : null);
 const daysLeft = (s) => Math.round((d(s) - TODAY) / 864e5);
 const fmt = (s) => (s ? d(s).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : "No date");
 const urgency = (n) => (n <= 7 ? "critical" : n <= 30 ? "warning" : "neutral");
+const reminderBand = (n) => (n <= 7 ? "7-day" : n <= 30 ? "30-day" : n <= 60 ? "60-day" : null);
 const dayText = (n) => (n < 0 ? `Lapsed ${-n} days ago` : n === 0 ? "Expires today" : `${n} days left`);
 
 const COURSE = {
@@ -184,7 +151,7 @@ const expiringList = (u) => (CERTS[u] || [])
 
 const $ = (id) => document.getElementById(id);
 const user = () => $("user").value;
-let s1State = "list", interval = "30";
+let s1State = "list";
 const settings = { Forklift: true, "First Aid": true, "OSHA 10": false, "Confined Space Entry": false, "Ladder Safety": false, "Hazmat Awareness": false };
 let saveMsg = "";
 
@@ -204,7 +171,7 @@ function renderS1() {
   el.innerHTML = list.map((c) => {
     const n = daysLeft(c.expires);
     return `<div class="row">
-      <div><button class="name" onclick="openDetail('${c.name}')">${c.name}</button><div class="muted">Expires ${fmt(c.expires)}</div></div>
+      <div><button class="name" onclick="openDetail('${c.name}')">${c.name}</button><div class="muted">Expires ${fmt(c.expires)}</div>${reminderBand(n) && settings[c.name] !== false ? `<div class="chip ${urgency(n)}">Reminder: ${reminderBand(n)}</div>` : ""}</div>
       <span class="days ${urgency(n)}">${dayText(n)}</span>
       <div>${renew(c)}</div></div>`;
   }).join("") + `<p class="muted" style="margin-bottom:0">Not listed: certifications already lapsed, and records with no expiry date.</p>`;
@@ -238,71 +205,29 @@ function openDetail(name) {
   show("s2"); fillPick(); $("detail-pick").value = name; renderS2();
 }
 
-function reminderHtml(days, cert, exp) {
-  const cls = urgency(days);
-  return `<header>To: asha@acme.test · Subject: Your ${cert} certification expires in ${days} days</header>
-    <div class="body"><div class="band ${cls}"></div>
-      <p><strong>${cert}</strong> expires on <strong>${fmt(exp)}</strong>.</p>
-      <p class="days ${cls}">${days} days left</p>
-      <p><a class="btn" href="#" onclick="event.preventDefault();alert('Prototype: opens the ${cert} renewal course')">Renew now</a></p>
-      <p class="muted">You get this reminder because your organization requires this certification. Sent to Asha Learner.</p></div>`;
-}
-function renderE1() {
-  const exp = new Date(TODAY.getTime() + interval * 864e5).toISOString().slice(0, 10);
-  $("e1-body").innerHTML = `<div class="email">${reminderHtml(+interval, "Forklift", exp)}</div>
-    <p class="muted">One certification per email. Sent by the notification service by email and in-app. Nothing is sent in today's slice.</p>`;
-}
-
 function renderS3() {
   const el = $("s3-body");
   if (user() !== "tom") { el.innerHTML = `<p class="note" role="alert">Only a Training Admin can change reminder settings. Switch to Tom Admin to see this screen.</p>`; return; }
   el.innerHTML = `<p class="muted">Settings apply to the whole organization. Turning a type on does not send reminders for intervals that have already passed.</p>` +
     Object.keys(settings).map((k) => `<label class="toggle"><span>${k}</span><span><span class="muted">${settings[k] ? "Reminders on" : "Reminders off"}</span> <input type="checkbox" role="switch" ${settings[k] ? "checked" : ""} onchange="toggle('${k}',this.checked)"></span></label>`).join("") +
     `<p role="status" class="muted">${saveMsg}</p>
-     <p><button class="btn secondary" onclick="openPreview()">Preview reminder email</button> <span class="muted">(not in today's slice)</span></p>`;
+     <p class="muted">There is no email preview: reminders show on the learner dashboard only.</p>`;
 }
 function toggle(k, v) {
   settings[k] = v; saveMsg = "Saving…"; renderS3();
   setTimeout(() => { saveMsg = `Saved: ${k} reminders ${v ? "on" : "off"}.`; renderS3(); }, 500);
 }
-function openPreview() {
-  $("s4-email").innerHTML = reminderHtml(30, "Forklift", "2027-01-07");
-  $("s4").classList.add("open"); $("s4-close").focus();
-}
-
-function renderE2() {
-  const rows = [
-    ["Asha Learner", "Confined Space Entry", "2026-11-28", `Lapsed ${-daysLeft("2026-11-28")} days ago`, "critical"],
-    ["Asha Learner", "Forklift", "2026-12-13", "5 days left", "critical"],
-    ["Carl Learner (deactivated)", "Forklift", "2026-12-28", "20 days left", "warning"],
-    ["Asha Learner", "First Aid", "2027-01-02", "25 days left", "warning"],
-  ];
-  $("e2-body").innerHTML = `<div class="email"><header>To: maria@acme.test · Subject: Your team's expiring and lapsed certifications</header>
-    <div class="body"><p>Hi Maria, here is your weekly summary. Lapsed certifications are listed first.</p>
-      <table><thead><tr><th>Team member</th><th>Certification</th><th>Expires</th><th>Status</th></tr></thead><tbody>
-      ${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${fmt(r[2])}</td><td class="${r[4]}"><strong>${r[3]}</strong></td></tr>`).join("")}
-      </tbody></table>
-      <p class="muted">Ben Learner has nothing to report. If every team member had nothing to report, no email would be sent.</p></div></div>
-    <p class="muted">Rule: expiring within 30 days or already lapsed; own team only. Carl's row is a conflict to settle (deactivated learners).</p>`;
-}
 
 function show(id) {
-  ["s1", "s2", "s3", "e1", "e2", "conf"].forEach((x) => ($(x).hidden = x !== id));
+  ["s1", "s2", "s3", "conf"].forEach((x) => ($(x).hidden = x !== id));
   document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.view === id));
   if (id === "s1") renderS1(); if (id === "s2") { fillPick(); renderS2(); }
-  if (id === "s3") renderS3(); if (id === "e1") renderE1(); if (id === "e2") renderE2();
+  if (id === "s3") renderS3();
 }
 document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
 document.querySelectorAll("#s1 .states button").forEach((b) => b.addEventListener("click", () => setS1(b.dataset.state)));
-document.querySelectorAll("#e1 .states button").forEach((b) => b.addEventListener("click", () => {
-  interval = b.dataset.int;
-  document.querySelectorAll("#e1 .states button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-  renderE1();
-}));
 $("detail-pick").addEventListener("change", renderS2);
 $("user").addEventListener("change", () => { const cur = [...document.querySelectorAll("nav button")].find((b) => b.getAttribute("aria-current") === "true"); show(cur ? cur.dataset.view : "s1"); });
-$("s4-close").addEventListener("click", () => $("s4").classList.remove("open"));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("s4").classList.remove("open"); });
 show("s1");
 </script>
 </body>

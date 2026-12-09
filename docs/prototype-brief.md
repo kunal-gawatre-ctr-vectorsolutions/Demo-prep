@@ -1,14 +1,17 @@
 # Prototype brief: Certification Expiry Reminders (Stage 4)
 
-Source: `docs/prd/02-prd.md`, `docs/decisions.md`, urgency tokens in `web/src/styles.css`.
-Note: the Guide refers to a lean PRD and a wireframe brief that are not in this repo. This brief is derived from the full PRD. Treat the screen and email list below as a proposal for review.
+Source: `docs/prd/02-prd.md` (v1.1), `docs/decisions.md`, urgency tokens in `web/src/styles.css`.
+
+**Scope change 2026-12-09:** no email or SMS. Reminders show on the learner dashboard only, and the expiry view is the notification. The manager digest is dropped. This brief now has 3 screens and no emails.
+
+Note: the Guide refers to a lean PRD and a wireframe brief that are not in this repo. This brief is derived from the full PRD. Treat the screen list below as a proposal for review.
 
 ## Prompt to give the UX tool
 
-> Read `docs/prd/02-prd.md`, `docs/decisions.md` and `web/src/styles.css`. Build a throwaway clickable prototype of the whole feature: the 4 screens and 2 emails below. Use the urgency colours from the CSS variables. Use the seed data in `docs/decisions.md` for every example. Do not add anything out of scope (PRD Section 2, Out of Scope). Where the brief and the PRD disagree, or the PRD is silent, list each conflict instead of choosing.
+> Read `docs/prd/02-prd.md`, `docs/decisions.md` and `web/src/styles.css`. Build a throwaway clickable prototype of the whole feature: the 3 screens below. Use the urgency colours from the CSS variables. Use the seed data in `docs/decisions.md` for every example. Do not add anything out of scope (PRD Section 2, Out of Scope), including email, SMS, push and any manager view. Where the brief and the PRD disagree, or the PRD is silent, list each conflict instead of choosing.
 
 ## Rules for the prototype
-- Throwaway: no backend, no real routing needed. Click-through only. Do not put it under `src/` or `web/src/`; use `docs/prototype/`.
+- Throwaway: no backend, no real routing needed. Click-through only. Keep it in `docs/prototype/`, not under `src/` or `web/src/`.
 - Urgency colours: critical `#b91c1c` (7 days or fewer, or lapsed), warning `#b45309` (8 to 30 days), neutral `#4b5563` (more than 30 days). Do not use colour alone: show the days-left text too.
 - "Today" is 2026-12-08, counted in the org time zone (America/New_York).
 - Web only, desktop and mobile widths. Accessible and localisable text (no text in images).
@@ -16,15 +19,16 @@ Note: the Guide refers to a lean PRD and a wireframe brief that are not in this 
 
 ## Screens
 
-### S1. Learner expiry view (dashboard section) — Epic E1, flag `learnerExpiryView`
+### S1. Learner expiry view with reminders (dashboard section) — Epics E1 and E3, flags `learnerExpiryView`, `reminderRules`
 - Lists certifications expiring in the next 90 days, soonest first.
 - Row: certification name, expiry date, days left, urgency indicator, **Renew** button.
+- Reminder: a row shows a reminder marker ("7-day", "30-day" or "60-day") once the certification reaches 60, 30 or 7 days before expiry, but only for certification types with reminders turned on (S3). This marker is the notification. There is no separate notification list, email or SMS.
 - States to draw: populated list, "nothing expiring" empty state, loading, error.
-- Example data (Asha): Forklift Operator 5 days (critical), First Aid 25 (warning), Ladder Safety 40 (neutral, no Renew), OSHA 10 80 (neutral).
+- Example data (Asha): Forklift Operator 5 days (critical, 7-day reminder), First Aid 25 (warning, 30-day reminder), Ladder Safety 40 (neutral, no Renew), OSHA 10 80 (neutral, no reminder yet).
 - Not shown in the list: Confined Space Entry (lapsed) and Hazmat Awareness (no expiry date), per decision 3.
 - Ladder Safety has no renewal course: hide Renew and show "Contact your training admin to renew." (decision 2).
 
-### S2. Certification detail — Epic E1
+### S2. Certification detail — Epic E1, flag `learnerExpiryView`
 - Opens from a row in S1.
 - Shows issue date, expiry date, days left, and renewal history (earlier records of the same type, newest first, decision 4). **Renew** button as in S1.
 - States: with history (First Aid), without history (Forklift), no renewal course (Ladder Safety).
@@ -32,33 +36,20 @@ Note: the Guide refers to a lean PRD and a wireframe brief that are not in this 
 ### S3. Admin reminder settings — Epic E2, flag `adminReminderSettings`
 - Visible to Training Admin only (Tom). Other roles see no access.
 - Lists the organization's certification types, each with an on/off toggle. Settings apply to the whole organization.
-- Show: saved state, saving, error, and a note that turning a type on does not send reminders for intervals already passed.
+- Show: saved state, saving, error, and a note that turning a type on does not show reminders for intervals already passed.
+- No email preview.
 - States: all off (default), some on.
 
-### S4. Admin email preview — Epic E2 (conflict, see below)
-- From S3, the admin previews the reminder email learners will receive (S5 content).
-- PRD use case 4 includes this; decision 5 puts the preview out of today's build. Draw it, mark it "not in today's slice".
+## Out of this prototype (removed 2026-12-09)
+Reminder email, manager weekly digest and admin email preview. Email, SMS and push are out of scope in the PRD.
 
-## Emails
-
-### E-1. Learner reminder email — Epic E3 rules (no sending today)
-- Sent at 60, 30 and 7 days before expiry, one certification per email.
-- Content: certification name, expiry date, days left, one **Renew** button linking to the renewal course.
-- Draw the 60, 30 and 7-day variants (urgency colour by days left).
-
-### E-2. Manager weekly digest — parked (PRD use case 3)
-- One email per manager per week. Table: team member, certification, expiry date, status.
-- Certifications expiring within 30 days or already lapsed. Lapsed rows first. No email when nothing to report.
-- Example: Maria's team (Asha, Carl is deactivated, Ben has nothing).
-- Draw for completeness; digest is parked in today's slice (`docs/decisions.md`).
-
-## Known conflicts to log in the Go Forward notes (`04-go-forward.md`)
-1. Email preview (S4): in the PRD, out of today's slice (decision 5).
-2. Digest (E-2) and sending are parked, but the Guide says 2 emails.
-3. Reminder emails are E3 "rules only, no sending". The prototype shows the email, but today's build does not send it.
-4. Lean PRD and wireframe brief are missing from the repo, so the screen list is inferred.
-5. PRD open questions that change the screens: learners with no manager (Dev) in the digest, deactivated learners (Carl) still getting reminders, combining same-day reminders into one email, indirect reports in the digest.
-6. Time zone basis for "days left" is decision 1 (PROPOSED), so the day counts in the prototype depend on it.
+## Known conflicts and open points to log in the Go Forward notes (`04-go-forward.md`)
+1. Whether a learner can dismiss a reminder is TBD in the PRD (use case 2).
+2. Reminder marker versus admin setting: a certification inside 60 days but of a type with reminders off shows no marker.
+3. The lean PRD and wireframe brief are missing from the repo, so the screen list is inferred.
+4. Time zone basis for "days left" is decision 1 (PROPOSED), so the day counts depend on it.
+5. A deactivated learner cannot sign in, so whether they still see reminders is moot (PRD marks it TBD).
+6. The Guide mentions "2 emails". With email out of scope, that line in the Guide no longer applies.
 
 ## Exit check
-Everyone can click through S1 to S4 and see both emails. Every conflict above is either resolved or written down.
+Everyone can click through S1 to S3 and see the reminder marker on the dashboard. Every conflict above is either resolved or written down.
