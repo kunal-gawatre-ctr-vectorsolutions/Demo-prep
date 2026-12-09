@@ -1,6 +1,6 @@
 # QA test plan: Certification Expiry Reminders
 
-Status: DRAFT. Based on `docs/prd/02-prd.md` (v1.1), `docs/decisions.md` and the seed data in `src/CertExpiry.Api/Data/SeedData.cs`. The API endpoints do not exist yet, so this plan is at behaviour level. Turn each case into Given/When/Then when the stories are written.
+Status: DRAFT. Based on `docs/prd/02-prd-official-template.md`, `docs/decisions.md` and the seed data in `src/CertExpiry.Api/Data/SeedData.cs`. The API endpoints do not exist yet, so this plan is at behaviour level. Turn each case into Given/When/Then when the stories are written.
 
 ## 1. Scope
 - **In:** E1 learner expiry view and detail, E2 admin reminder settings, E3 dashboard reminder marker (60, 30 and 7 days). Each sits behind a feature flag.

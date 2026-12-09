@@ -1,5 +1,5 @@
 Epic: <E1 | E2 | E3> — <short name>
-PRD use case: <1 | 2 | 4> (docs/prd/02-prd.md)
+PRD user story: <US-1 | US-2 | US-4> (docs/prd/02-prd-official-template.md)
 Flag: <learnerExpiryView | adminReminderSettings | reminderRules> (left OFF in flags.json)
 
 ## What changed
