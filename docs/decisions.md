@@ -7,9 +7,9 @@ Status: **DECIDED**. Each references the open question it closes in `docs/prd/02
 | Epic | PRD use case | Flag | In today's run |
 |---|---|---|---|
 | E1 Learner expiry view | 1 | `learnerExpiryView` | Yes |
-| E2 Admin reminder settings (no email preview) | 4 | `adminReminderSettings` | Yes |
-| E3 Reminder rules: which reminders are due, no sending | 2 (rules only) | `reminderRules` | Stretch |
-| Manager digest, sending reminders | 3, 2 (delivery) | â€” | No: parked |
+| E2 Admin reminder settings | 4 | `adminReminderSettings` | Yes |
+| E3 Reminder rules: which reminders show on the dashboard (60, 30, 7 days) | 2 | `reminderRules` | Stretch |
+| Manager digest, email and SMS | 3 | — | No: out of scope (2026-12-09) |
 
 ## Decisions
 

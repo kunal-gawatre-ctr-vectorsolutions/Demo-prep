@@ -1,4 +1,4 @@
-Epic: <E1 | E2 | E3> â€” <short name>
+Epic: <E1 | E2 | E3> — <short name>
 PRD use case: <1 | 2 | 4> (docs/prd/02-prd.md)
 Flag: <learnerExpiryView | adminReminderSettings | reminderRules> (left OFF in flags.json)
 

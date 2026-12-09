@@ -1,4 +1,4 @@
-# CLAUDE.md â€” Certification Expiry sandbox
+# CLAUDE.md — Certification Expiry sandbox
 
 Sandbox repo for a 3-hour dry run of the agentic initiative workflow. The feature is fictional (Acme Learn). Nothing here ships.
 
@@ -31,4 +31,4 @@ Sandbox repo for a 3-hour dry run of the agentic initiative workflow. The featur
 9. **PRs** use `.github/pull_request_template.md`. Run `/pr-review-toolkit:review-pr` and `/security-review` before asking for human review.
 
 ## Seed users (X-User-Id)
-1 Tom (TrainingAdmin) Â· 2 Maria (Manager) Â· 3 Asha (Learner, every expiry scenario) Â· 4 Ben (nothing expiring) Â· 5 Dev (no manager) Â· 6 Carl (deactivated)
+1 Tom (TrainingAdmin) · 2 Maria (Manager) · 3 Asha (Learner, every expiry scenario) · 4 Ben (nothing expiring) · 5 Dev (no manager) · 6 Carl (deactivated)
