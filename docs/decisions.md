@@ -1,6 +1,6 @@
 # Decisions for the 3-hour dry run
 
-Status: **PROPOSED**. Confirm or change each one in the 0:25 open-items slot, then change its status to DECIDED. Each references the open question it closes in the Decisions table of `docs/prd/02-prd-official-template.md`.
+Status: **DECIDED** (confirmed 2026-12-09 by the requester). Each references the open question it closes in the Decisions table of `docs/prd/02-prd-official-template.md`.
 
 ## Today's slice
 
@@ -13,13 +13,15 @@ Status: **PROPOSED**. Confirm or change each one in the 0:25 open-items slot, th
 
 ## Decisions
 
-| # | Question (PRD Decisions) | Proposed decision | Status |
+| # | Question (PRD Decisions) | Decision | Status |
 |---|---|---|---|
-| 1 | Time zone basis for "days left" | Count days in the organization's time zone (`Organization.TimeZoneId`). A certification is valid through the end of its expiry day. Use `OrgClock.Today(timeProvider, tz)`. | PROPOSED |
-| 2 | Fallback when a certification type has no linked renewal course | Hide the Renew button and show "Contact your training admin to renew." | PROPOSED |
-| 3 | What counts as a suspect expiry date | A certification with no expiry date is left out of the learner expiry view. No flag is shown in this slice. | PROPOSED |
-| 4 | Where renewal history comes from (gap not listed in the PRD) | Earlier certification records of the same type for the same learner, newest first. | PROPOSED |
+| 1 | Time zone basis for "days left" | Count days in the organization's time zone (`Organization.TimeZoneId`). A certification is valid through the end of its expiry day. Use `OrgClock.Today(timeProvider, tz)`. | DECIDED |
+| 2 | Fallback when a certification type has no linked renewal course | Hide the Renew button and show "Contact your training admin to renew." | DECIDED |
+| 3 | What counts as a suspect expiry date | A certification with no expiry date is left out of the learner expiry view. No flag is shown in this slice. Only the "missing date" case is built today; flagging dates that are past at import or more than 10 years out is not in this slice. | DECIDED |
+| 4 | Where renewal history comes from (gap not listed in the PRD) | Earlier certification records of the same type for the same learner, newest first. The current record is the one with the latest expiry date for that type; every other record of that type is history. | DECIDED |
 | 5 | E2 email preview | Removed. Email and SMS are out of scope; reminders show on the dashboard only (the expiry view is the notification), and the manager digest is dropped. Set by the requester on 2026-12-09. | DECIDED |
+| 6 | Dismissing a dashboard reminder (PRD decision 24) | Not possible. The marker disappears when the certification is renewed or lapses. | DECIDED |
+| 7 | Reminder marker rule (PRD decision 25) | A certification shows the marker for the tightest interval already reached: "60-day" for 31 to 60 days left, "30-day" for 8 to 30, "7-day" for 7 or fewer. No marker above 60 days, none for a type with reminders off, none for lapsed items. | DECIDED |
 
 ## Seed data that exercises these decisions
 

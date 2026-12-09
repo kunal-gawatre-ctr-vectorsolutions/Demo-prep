@@ -173,10 +173,10 @@ Owners are working positions by team (see Decisions, item 17); named people are 
 
 **Acceptance criteria**
 
-- **Acceptance criteria (AC-2.1):** A reminder marker shows at 60, 30 and 7 days before expiry. No marker shows for a type with reminders off, and none for an interval that had already passed at launch.
+- **Acceptance criteria (AC-2.1):** A reminder marker shows at 60, 30 and 7 days before expiry. The marker shows the tightest interval already reached: "60-day" for 31 to 60 days left, "30-day" for 8 to 30, "7-day" for 7 or fewer (decision 25). No marker shows above 60 days, for a type with reminders off, or for an interval that had already passed at launch.
 - **Acceptance criteria (AC-2.2):** The reminder's Renew action opens the correct renewal course.
 - **Acceptance criteria (AC-2.3):** Reminder state is correct for every customer, including organizations with 50,000+ learners. How it is worked out is for Solution Design.
-- **Acceptance criteria (AC-2.4):** No email, SMS or push is sent. Whether a learner can dismiss a marker is **TBD**.
+- **Acceptance criteria (AC-2.4):** No email, SMS or push is sent. A marker cannot be dismissed. It disappears when the certification is renewed or lapses (decision 24).
 
 **Functional requirement (FR-3):** Removed (manager weekly digest, dropped 2026-12-09).
 
@@ -244,4 +244,5 @@ Answered in the PM, PO and TO roles for this dry run. Items 1, 11, 12, 14 and 22
 | 21 | Tech stack and architecture context? | Sandbox: ASP.NET Core 10 minimal API, EF Core with SQLite, React 18 + Vite + TypeScript. The real product stack is confirmed by the TO in Solution Design. | TO | See the repo CLAUDE.md. |
 | 22 | Where does renewal history come from? | Earlier certification records of the same type for the same learner, newest first. | PO | Matches decisions.md item 4. |
 | 23 | Email preview in admin settings? | Removed. Email is out of scope; reminders show on the dashboard only. | PO | Matches decisions.md item 5 (DECIDED 2026-12-09). |
-| 24 | Dismissing a dashboard reminder? | **TBD.** Not decided. | PM / UX | Raised by the prototype; needs a decision before build. |
+| 24 | Dismissing a dashboard reminder? | No. The marker disappears when the certification is renewed or lapses. | PM / UX | Smallest design, no extra storage. Revisit in Alpha. DECIDED 2026-12-09. |
+| 25 | Which marker shows between intervals? | The tightest interval already reached: 60-day for 31 to 60 days left, 30-day for 8 to 30, 7-day for 7 or fewer. | PM | Matches the prototype and the forward-only rule. DECIDED 2026-12-09. |

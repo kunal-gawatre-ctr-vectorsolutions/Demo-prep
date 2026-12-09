@@ -43,7 +43,7 @@ Status: DRAFT. Based on `docs/prd/02-prd-official-template.md`, `docs/decisions.
 - Renewal history: First Aid shows its earlier record, newest first (decision 4). Forklift shows "no earlier records".
 
 ### Time and time zone
-- Days left is counted in the org time zone (America/New_York), not UTC (decision 1, PROPOSED).
+- Days left is counted in the org time zone (America/New_York), not UTC (decision 1, DECIDED).
 - A certification is valid through the end of its expiry day.
 - Test near the day change: 04:30 UTC is still the previous day in New York.
 - If the clock can be set, check across a daylight-saving change.
@@ -56,7 +56,8 @@ Status: DRAFT. Based on `docs/prd/02-prd-official-template.md`, `docs/decisions.
 - Turning a type on shows no reminder for intervals that have already passed.
 
 ### E3 reminder marker (flag ON)
-- A marker shows at 60, 30 and 7 days, only for types with reminders ON.
+- The marker shows the tightest interval reached (decision 7): 60-day for 31 to 60 days left, 30-day for 8 to 30, 7-day for 7 or fewer; none above 60 days. Check the boundaries 61, 60, 31, 30, 8, 7 and 0 days. Only for types with reminders ON.
+- A marker has no dismiss control (decision 6).
 - A type with reminders OFF shows no marker (Ladder Safety at 40 days, if off).
 - Turning a type off removes the marker. No marker for lapsed items.
 - A certification already inside 7 days when reminders start is not backfilled with earlier intervals.
@@ -74,9 +75,9 @@ Status: DRAFT. Based on `docs/prd/02-prd-official-template.md`, `docs/decisions.
 - Performance: the view loads quickly for a learner with many certifications.
 
 ## 4. Open points that block or change test cases
-- Decisions 1 to 4 in `docs/decisions.md` are still PROPOSED (time zone basis, no-course fallback, suspect date, history source).
+- Decisions 1 to 7 in `docs/decisions.md` are DECIDED (2026-12-09). Nothing blocks writing the cases below.
 - Marker rule: "reached 60, 30, 7 days" could mean a band (for example 8 to 30 days is the "30-day" marker) or the exact day. The prototype uses bands.
-- Whether a learner can dismiss a reminder is TBD in the PRD.
+- Still open in the PRD: none for E1 to E3.
 
 ## 5. Exit criteria
 - Every acceptance criterion has a passing test.

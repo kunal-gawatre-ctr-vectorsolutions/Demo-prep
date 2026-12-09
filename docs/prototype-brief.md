@@ -44,11 +44,11 @@ Note: the Guide refers to a lean PRD and a wireframe brief that are not in this 
 Reminder email, manager weekly digest and admin email preview. Email, SMS and push are out of scope in the PRD.
 
 ## Known conflicts and open points to log in the Go Forward notes (`04-go-forward.md`)
-1. Whether a learner can dismiss a reminder is TBD in the PRD (FR-2, AC-2.4, decision 24).
+1. Dismissing a reminder: decided 2026-12-09. A marker cannot be dismissed (PRD decision 24).
 2. Reminder marker versus admin setting: a certification inside 60 days but of a type with reminders off shows no marker.
 3. The lean PRD and wireframe brief are missing from the repo, so the screen list is inferred.
-4. Time zone basis for "days left" is decision 1 (PROPOSED), so the day counts depend on it.
-5. A deactivated learner cannot sign in, so whether they still see reminders is moot (PRD marks it TBD).
+4. Time zone basis for "days left" is decision 1 (DECIDED 2026-12-09): org time zone, valid through the end of the expiry day.
+5. A deactivated learner cannot sign in, so they see no reminders (PRD decision 4).
 6. The Guide mentions "2 emails". With email out of scope, that line in the Guide no longer applies.
 
 ## Exit check
