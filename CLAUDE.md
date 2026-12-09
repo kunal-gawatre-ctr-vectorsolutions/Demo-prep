@@ -19,6 +19,11 @@ Sandbox repo for a 3-hour dry run of the agentic initiative workflow. The featur
 - Web checks: `cd web && npm run typecheck && npm test`
 - Browser tests: `cd web && npm run e2e` (starts both servers)
 
+## Branches
+- `develop` is the shared working branch. Everyone can commit and push to it, directly or by merging an epic branch into it. CI runs on every push to `develop`.
+- `main` is protected. Change it only by a pull request from `develop` (or an epic branch). CI must pass and one person other than the author must approve. Merge `develop` into `main` when its CI is green.
+- Keep `develop` working: pull before you push, run the tests first, never force-push, never delete it.
+
 ## Rules
 1. **Tests first.** Write failing tests from the PRD acceptance criteria (or QA's Given/When/Then scenarios), then the code. Run them and show they fail before implementing.
 2. **One worktree per epic.** `git worktree add ../wt-E1 -b epic/E1-learner-expiry-view`. Do not edit files outside your epic's worktree.
