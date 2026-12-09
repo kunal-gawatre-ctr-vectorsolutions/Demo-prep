@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: Certification Expiry Reminders (throwaway)</title>
+<style>
+  :root {
+    --urgency-neutral: #4b5563;  /* more than 30 days */
+    --urgency-warning: #b45309;  /* 8 to 30 days */
+    --urgency-critical: #b91c1c; /* 7 days or fewer, or lapsed */
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #111827; background: #f9fafb;
+  }
+  body { margin: 0; }
+  .page { max-width: 960px; margin: 0 auto; padding: 16px 24px 48px; }
+  h1 { font-size: 1.3rem; margin: 0; }
+  h2 { font-size: 1.1rem; margin-top: 0; }
+  .banner { background: #fef3c7; border: 1px solid #f59e0b; padding: 8px 12px; border-radius: 6px; font-size: .9rem; margin: 12px 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  nav button { padding: 6px 12px; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; cursor: pointer; font-size: .9rem; }
+  nav button[aria-current="true"] { background: #111827; color: #fff; border-color: #111827; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; margin-top: 12px; }
+  .flag { display: inline-block; font-size: .75rem; background: #e5e7eb; border-radius: 4px; padding: 2px 6px; margin-left: 8px; font-weight: 400; }
+  .row { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid #e5e7eb; }
+  .row:first-of-type { border-top: 0; }
+  .row .name { font-weight: 600; background: none; border: 0; padding: 0; font-size: 1rem; text-align: left; cursor: pointer; color: #1d4ed8; text-decoration: underline; }
+  .muted { color: #6b7280; font-size: .9rem; }
+  .days { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+  .days::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .critical { color: var(--urgency-critical); } .warning { color: var(--urgency-warning); } .neutral { color: var(--urgency-neutral); }
+  .btn { background: #1d4ed8; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-size: .9rem; }
+  .btn.secondary { background: #fff; color: #111827; border: 1px solid #d1d5db; }
+  .states { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .states button { font-size: .8rem; padding: 3px 8px; border: 1px solid #d1d5db; background: #fff; border-radius: 12px; cursor: pointer; }
+  .states button[aria-pressed="true"] { background: #e0e7ff; border-color: #6366f1; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-top: 1px solid #e5e7eb; }
+  .toggle:first-of-type { border-top: 0; }
+  .toggle input { width: 20px; height: 20px; }
+  .note { font-size: .85rem; color: #374151; background: #f3f4f6; border-radius: 6px; padding: 8px 10px; margin: 8px 0; }
+  .err { color: var(--urgency-critical); }
+  dl { display: grid; grid-template-columns: 150px 1fr; gap: 6px 12px; margin: 0; }
+  dt { color: #6b7280; } dd { margin: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e5e7eb; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 8px; padding: 16px; max-width: 600px; width: 100%; max-height: 90vh; overflow: auto; }
+  .chip { display: inline-block; margin-top: 4px; font-size: .8rem; font-weight: 600; border: 1px solid currentColor; border-radius: 10px; padding: 1px 8px; }
+  .hidden { display: none; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } dl { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="bar">
+    <h1>Acme Learn: Certification Expiry (prototype)</h1>
+    <label>Signed in as
+      <select id="user" aria-label="Signed in as">
+        <option value="asha">Asha Learner (Learner)</option>
+        <option value="ben">Ben Learner (Learner)</option>
+        <option value="tom">Tom Admin (TrainingAdmin)</option>
+        <option value="maria">Maria Manager (Manager)</option>
+      </select>
+    </label>
+  </div>
+  <div class="banner">Throwaway click-through. No backend. "Today" is <strong>2026-12-08</strong> in America/New_York. Data comes from the seed in <code>docs/decisions.md</code>. Colour is never the only signal: days-left text is always shown.</div>
+
+  <nav aria-label="Prototype sections">
+    <button data-view="s1">S1 Expiry view</button>
+    <button data-view="s2">S2 Detail</button>
+    <button data-view="s3">S3 Reminder settings</button>
+    <button data-view="conf">Conflicts</button>
+  </nav>
+
+  <!-- S1 -->
+  <section id="s1" class="card" hidden>
+    <h2>Your expiring certifications <span class="flag">E1 · learnerExpiryView</span></h2>
+    <div class="states" role="group" aria-label="State to preview">
+      <button data-state="list" aria-pressed="true">Populated</button>
+      <button data-state="empty" aria-pressed="false">Nothing expiring</button>
+      <button data-state="loading" aria-pressed="false">Loading</button>
+      <button data-state="error" aria-pressed="false">Error</button>
+    </div>
+    <p class="muted">Expiring in the next 90 days, soonest first. A reminder chip shows at 60, 30 and 7 days for types with reminders turned on (see Reminder settings). There is no email or SMS.</p>
+    <div id="s1-body"></div>
+  </section>
+
+  <!-- S2 -->
+  <section id="s2" class="card" hidden>
+    <h2>Certification detail <span class="flag">E1 · learnerExpiryView</span></h2>
+    <label>Certification
+      <select id="detail-pick"></select>
+    </label>
+    <div id="s2-body" style="margin-top:12px"></div>
+  </section>
+
+  <!-- S3 -->
+  <section id="s3" class="card" hidden>
+    <h2>Reminder settings <span class="flag">E2 · adminReminderSettings</span></h2>
+    <div id="s3-body"></div>
+  </section>
+
+  <section id="conf" class="card" hidden>
+    <h2>Conflicts and open points seen while building this</h2>
+    <ol>
+      <li><strong>Scope change 2026-12-09:</strong> no email or SMS. Reminders show on the dashboard only; the expiry view (S1) is the notification. The manager digest is dropped. The email preview, reminder email and digest screens were removed from this prototype.</li>
+      <li><strong>Dismissing a reminder:</strong> PRD says whether a learner can dismiss one is TBD. The chip has no dismiss control here.</li>
+      <li><strong>Reminder chip vs. admin setting:</strong> the chip shows only for types with reminders on in S3 (Forklift, First Aid in the demo). Ladder Safety is inside 60 days but has reminders off, so it has no chip.</li>
+      <li><strong>Lean PRD and wireframe brief</strong> are not in the repo; the screen list is inferred in <code>docs/prototype-brief.md</code>.</li>
+      <li><strong>"Days left" basis</strong> (decision 1) is PROPOSED. Counts here assume the org time zone and that a certification is valid through its expiry day.</li>
+      <li><strong>Hazmat Awareness</strong> (no expiry date) is left out of S1 (decision 3, PROPOSED); no flag is shown.</li>
+      <li><strong>Role gating:</strong> S3 is Training Admin only. Pick Tom to see it; other users see a no-access message.</li>
+      <li><strong>Deactivated learner (Carl):</strong> cannot sign in, so whether he still sees reminders is moot; PRD marks it TBD.</li>
+    </ol>
+  </section>
+</div>
+
+<script>
+const TODAY = new Date(Date.UTC(2026, 11, 8));
+const d = (s) => (s ? new Date(s + "T00:00:00Z") : null);
+const daysLeft = (s) => Math.round((d(s) - TODAY) / 864e5);
+const fmt = (s) => (s ? d(s).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }) : "No date");
+const urgency = (n) => (n <= 7 ? "critical" : n <= 30 ? "warning" : "neutral");
+const reminderBand = (n) => (n <= 7 ? "7-day" : n <= 30 ? "30-day" : n <= 60 ? "60-day" : null);
+const dayText = (n) => (n < 0 ? `Lapsed ${-n} days ago` : n === 0 ? "Expires today" : `${n} days left`);
+
+const COURSE = {
+  Forklift: "https://learn.acme.test/courses/forklift-renewal",
+  "First Aid": "https://learn.acme.test/courses/first-aid-renewal",
+  "OSHA 10": "https://learn.acme.test/courses/osha-10-renewal",
+  "Confined Space Entry": "https://learn.acme.test/courses/confined-space-renewal",
+  "Ladder Safety": null,
+  "Hazmat Awareness": "https://learn.acme.test/courses/hazmat-renewal",
+};
+const CERTS = {
+  asha: [
+    { name: "Forklift", issued: "2025-12-13", expires: "2026-12-13", history: [] },
+    { name: "First Aid", issued: "2025-01-02", expires: "2027-01-02", history: [{ issued: "2023-01-02", expires: "2025-01-02" }] },
+    { name: "Ladder Safety", issued: "2025-01-17", expires: "2027-01-17", history: [] },
+    { name: "OSHA 10", issued: "2021-02-26", expires: "2027-02-26", history: [] },
+    { name: "Confined Space Entry", issued: "2025-11-28", expires: "2026-11-28", history: [] },
+    { name: "Hazmat Awareness", issued: "2025-12-08", expires: null, history: [] },
+  ],
+  ben: [{ name: "Forklift", issued: "2026-06-26", expires: "2027-06-26", history: [] }],
+};
+const expiringList = (u) => (CERTS[u] || [])
+  .filter((c) => c.expires && daysLeft(c.expires) >= 0 && daysLeft(c.expires) <= 90)
+  .sort((a, b) => daysLeft(a.expires) - daysLeft(b.expires));
+
+const $ = (id) => document.getElementById(id);
+const user = () => $("user").value;
+let s1State = "list";
+const settings = { Forklift: true, "First Aid": true, "OSHA 10": false, "Confined Space Entry": false, "Ladder Safety": false, "Hazmat Awareness": false };
+let saveMsg = "";
+
+function renew(c) {
+  return COURSE[c.name]
+    ? `<a class="btn" href="${COURSE[c.name]}" onclick="event.preventDefault();alert('Prototype: would open ${COURSE[c.name]}')">Renew</a>`
+    : `<span class="muted">Contact your training admin to renew.</span>`;
+}
+
+function renderS1() {
+  const el = $("s1-body");
+  if (user() === "tom" || user() === "maria") { el.innerHTML = `<p class="note">The expiry view is a learner view. Switch to Asha or Ben.</p>`; return; }
+  if (s1State === "loading") { el.innerHTML = `<p role="status" class="muted">Loading your certifications…</p>`; return; }
+  if (s1State === "error") { el.innerHTML = `<p role="alert" class="err">We could not load your certifications. <button class="btn secondary" onclick="setS1('list')">Try again</button></p>`; return; }
+  const list = s1State === "empty" || user() === "ben" ? [] : expiringList(user());
+  if (!list.length) { el.innerHTML = `<p><strong>Nothing expiring in the next 90 days.</strong></p><p class="muted">You are up to date. We will show certifications here when they get close to their expiry date.</p>`; return; }
+  el.innerHTML = list.map((c) => {
+    const n = daysLeft(c.expires);
+    return `<div class="row">
+      <div><button class="name" onclick="openDetail('${c.name}')">${c.name}</button><div class="muted">Expires ${fmt(c.expires)}</div>${reminderBand(n) && settings[c.name] !== false ? `<div class="chip ${urgency(n)}">Reminder: ${reminderBand(n)}</div>` : ""}</div>
+      <span class="days ${urgency(n)}">${dayText(n)}</span>
+      <div>${renew(c)}</div></div>`;
+  }).join("") + `<p class="muted" style="margin-bottom:0">Not listed: certifications already lapsed, and records with no expiry date.</p>`;
+}
+function setS1(s) {
+  s1State = s;
+  document.querySelectorAll("#s1 .states button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.state === s));
+  renderS1();
+}
+
+function fillPick() {
+  const u = user() === "ben" ? "ben" : "asha";
+  const names = (CERTS[u] || []).filter((c) => c.expires).map((c) => c.name);
+  $("detail-pick").innerHTML = names.map((n) => `<option>${n}</option>`).join("");
+}
+function renderS2() {
+  const u = user() === "ben" ? "ben" : "asha";
+  const c = CERTS[u].find((x) => x.name === $("detail-pick").value) || CERTS[u][0];
+  const n = daysLeft(c.expires);
+  const hist = c.history.length
+    ? `<table><thead><tr><th>Issued</th><th>Expired</th></tr></thead><tbody>${c.history.map((h) => `<tr><td>${fmt(h.issued)}</td><td>${fmt(h.expires)}</td></tr>`).join("")}</tbody></table>`
+    : `<p class="muted">No earlier records for this certification.</p>`;
+  $("s2-body").innerHTML = `<h3 style="margin-top:0">${c.name}</h3>
+    <dl><dt>Issue date</dt><dd>${fmt(c.issued)}</dd>
+    <dt>Expiry date</dt><dd>${fmt(c.expires)}</dd>
+    <dt>Status</dt><dd><span class="days ${urgency(n)}">${dayText(n)}</span></dd>
+    <dt>Renewal</dt><dd>${renew(c)}</dd></dl>
+    <h4>Renewal history</h4>${hist}`;
+}
+function openDetail(name) {
+  show("s2"); fillPick(); $("detail-pick").value = name; renderS2();
+}
+
+function renderS3() {
+  const el = $("s3-body");
+  if (user() !== "tom") { el.innerHTML = `<p class="note" role="alert">Only a Training Admin can change reminder settings. Switch to Tom Admin to see this screen.</p>`; return; }
+  el.innerHTML = `<p class="muted">Settings apply to the whole organization. Turning a type on does not send reminders for intervals that have already passed.</p>` +
+    Object.keys(settings).map((k) => `<label class="toggle"><span>${k}</span><span><span class="muted">${settings[k] ? "Reminders on" : "Reminders off"}</span> <input type="checkbox" role="switch" ${settings[k] ? "checked" : ""} onchange="toggle('${k}',this.checked)"></span></label>`).join("") +
+    `<p role="status" class="muted">${saveMsg}</p>
+     <p class="muted">There is no email preview: reminders show on the learner dashboard only.</p>`;
+}
+function toggle(k, v) {
+  settings[k] = v; saveMsg = "Saving…"; renderS3();
+  setTimeout(() => { saveMsg = `Saved: ${k} reminders ${v ? "on" : "off"}.`; renderS3(); }, 500);
+}
+
+function show(id) {
+  ["s1", "s2", "s3", "conf"].forEach((x) => ($(x).hidden = x !== id));
+  document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-current", b.dataset.view === id));
+  if (id === "s1") renderS1(); if (id === "s2") { fillPick(); renderS2(); }
+  if (id === "s3") renderS3();
+}
+document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => show(b.dataset.view)));
+document.querySelectorAll("#s1 .states button").forEach((b) => b.addEventListener("click", () => setS1(b.dataset.state)));
+$("detail-pick").addEventListener("change", renderS2);
+$("user").addEventListener("change", () => { const cur = [...document.querySelectorAll("nav button")].find((b) => b.getAttribute("aria-current") === "true"); show(cur ? cur.dataset.view : "s1"); });
+show("s1");
+</script>
+</body>
+</html>
