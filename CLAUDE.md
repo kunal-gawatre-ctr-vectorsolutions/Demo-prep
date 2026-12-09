@@ -8,7 +8,7 @@ Sandbox repo for a 3-hour dry run of the agentic initiative workflow. The featur
 - Only build E1, E2 and (stretch) E3. Everything else in the PRD is out of scope today.
 
 ## Stack
-- API: ASP.NET Core 8 minimal API in `src/CertExpiry.Api`, EF Core with SQLite.
+- API: ASP.NET Core 10 minimal API in `src/CertExpiry.Api`, EF Core with SQLite.
 - Tests: xUnit + WebApplicationFactory in `tests/CertExpiry.Api.Tests`. Use `ApiFactory` and `CreateClientAs(userId)`.
 - Web: React 18 + Vite + TypeScript in `web/`. Unit tests with Vitest + Testing Library. Browser tests with Playwright in `web/e2e`.
 

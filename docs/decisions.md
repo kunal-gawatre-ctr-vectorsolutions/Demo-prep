@@ -1,6 +1,6 @@
 # Decisions for the 3-hour dry run
 
-Status: **PROPOSED**. Confirm or change each one in the 0:25 open-items slot, then change its status to DECIDED. Each references the open question it closes in `docs/prd/02-prd.md`, Section 6.
+Status: **DECIDED**. Each references the open question it closes in `docs/prd/02-prd.md`, Section 6.
 
 ## Today's slice
 
@@ -15,11 +15,11 @@ Status: **PROPOSED**. Confirm or change each one in the 0:25 open-items slot, th
 
 | # | Question (PRD Section 6) | Proposed decision | Status |
 |---|---|---|---|
-| 1 | Time zone basis for "days left" | Count days in the organization's time zone (`Organization.TimeZoneId`). A certification is valid through the end of its expiry day. Use `OrgClock.Today(timeProvider, tz)`. | PROPOSED |
-| 2 | Fallback when a certification type has no linked renewal course | Hide the Renew button and show "Contact your training admin to renew." | PROPOSED |
-| 3 | What counts as a suspect expiry date | A certification with no expiry date is left out of the learner expiry view. No flag is shown in this slice. | PROPOSED |
-| 4 | Where renewal history comes from (gap not listed in the PRD) | Earlier certification records of the same type for the same learner, newest first. | PROPOSED |
-| 5 | E2 email preview | Out of today's slice; it depends on the email template. | PROPOSED |
+| 1 | Time zone basis for "days left" | Count days in the organization's time zone (`Organization.TimeZoneId`). A certification is valid through the end of its expiry day. Use `OrgClock.Today(timeProvider, tz)`. | DECIDED |
+| 2 | Fallback when a certification type has no linked renewal course | Hide the Renew button and show "Contact your training admin to renew." | DECIDED |
+| 3 | What counts as a suspect expiry date | A certification with no expiry date is left out of the learner expiry view. No flag is shown in this slice. | DECIDED |
+| 4 | Where renewal history comes from (gap not listed in the PRD) | Earlier certification records of the same type for the same learner, newest first. | DECIDED |
+| 5 | E2 email preview | Out of today's slice; it depends on the email template. | DECIDED |
 
 ## Seed data that exercises these decisions
 
