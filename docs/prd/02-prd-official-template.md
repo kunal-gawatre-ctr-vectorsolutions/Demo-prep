@@ -6,6 +6,8 @@
 
 **Kanban Status:** Draft
 
+> **Scope note 2026-12-11:** Only E1 (learner expiry view) and E2 (admin reminder settings) are built in the dry run. E3, the dashboard reminder marker (US-2, AC-2.x, decisions 24 and 25), is **out of scope**. Its text stays in this PRD for reference and must not be built or tested.
+
 > **Scope change 2026-12-09 (dashboard only):** Email and SMS are out of scope. Reminders show on the learner dashboard only; the expiry view is the notification. The manager weekly digest is dropped. This document was rewritten from the version in the Vaibhav branch, which still described email reminders and the manager digest. Items that were removed keep their numbers (marked "Removed") so references stay valid.
 
 ---
