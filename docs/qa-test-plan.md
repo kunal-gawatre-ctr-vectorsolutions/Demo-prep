@@ -3,8 +3,8 @@
 Status: DRAFT. Based on `docs/prd/02-prd-official-template.md`, `docs/decisions.md` and the seed data in `src/CertExpiry.Api/Data/SeedData.cs`. The API endpoints do not exist yet, so this plan is at behaviour level. Turn each case into Given/When/Then when the stories are written.
 
 ## 1. Scope
-- **In:** E1 learner expiry view and detail, E2 admin reminder settings, E3 dashboard reminder marker (60, 30 and 7 days). Each sits behind a feature flag.
-- **Out:** email, SMS, push and the manager digest (removed 2026-12-09). Check that none of them appears anywhere.
+- **In:** E1 learner expiry view and detail, E2 admin reminder settings. Each sits behind a feature flag.
+- **Out:** E3 dashboard reminder marker (out of scope 2026-12-11; section 3 "E3" is kept for reference and is not run). Email, SMS, push and the manager digest (removed 2026-12-09). Check that none of them appears anywhere.
 - **Test levels:** xUnit API tests, Vitest UI tests and Playwright browser scenarios. Run locally, then in CI.
 
 ## 2. Environment and data
@@ -25,7 +25,7 @@ Status: DRAFT. Based on `docs/prd/02-prd-official-template.md`, `docs/decisions.
 ## 3. Test cases
 
 ### Flags and access
-- Flag OFF: the endpoint returns 404 and the UI section is hidden (E1, E2, E3).
+- Flag OFF: the endpoint returns 404 and the UI section is hidden (E1, E2).
 - A learner sees only their own certifications. Changing `X-User-Id` must not expose another user's data.
 - Only Tom (TrainingAdmin) can change reminder settings. Learner and Manager get a forbidden response and no controls.
 - Carl (deactivated) is treated as not signed in. A missing or unknown `X-User-Id` is rejected.
@@ -55,7 +55,7 @@ Status: DRAFT. Based on `docs/prd/02-prd-official-template.md`, `docs/decisions.
 - There is no email preview.
 - Turning a type on shows no reminder for intervals that have already passed.
 
-### E3 reminder marker (flag ON)
+### E3 reminder marker (flag ON) — OUT OF SCOPE (2026-12-11), reference only, do not run
 - The marker shows the tightest interval reached (decision 7): 60-day for 31 to 60 days left, 30-day for 8 to 30, 7-day for 7 or fewer; none above 60 days. Check the boundaries 61, 60, 31, 30, 8, 7 and 0 days. Only for types with reminders ON.
 - A marker has no dismiss control (decision 6).
 - A type with reminders OFF shows no marker (Ladder Safety at 40 days, if off).
@@ -77,7 +77,7 @@ Status: DRAFT. Based on `docs/prd/02-prd-official-template.md`, `docs/decisions.
 ## 4. Open points that block or change test cases
 - Decisions 1 to 7 in `docs/decisions.md` are DECIDED (2026-12-09). Nothing blocks writing the cases below.
 - Marker rule: "reached 60, 30, 7 days" could mean a band (for example 8 to 30 days is the "30-day" marker) or the exact day. The prototype uses bands.
-- Still open in the PRD: none for E1 to E3.
+- Still open in the PRD: none for E1 and E2.
 
 ## 5. Exit criteria
 - Every acceptance criterion has a passing test.

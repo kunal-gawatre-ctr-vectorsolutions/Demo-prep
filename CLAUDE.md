@@ -5,7 +5,7 @@ Sandbox repo for a 3-hour dry run of the agentic initiative workflow. The featur
 ## Read first
 - PRD: `docs/prd/02-prd-official-template.md`
 - Decisions and today's slice: `docs/decisions.md`. If a decision is still PROPOSED, ask before building on it.
-- Only build E1, E2 and (stretch) E3. Everything else in the PRD is out of scope today.
+- Only build E1 and E2. E3 (dashboard reminder marker, flag `reminderRules`) is **out of scope** (set 2026-12-11): do not build it, test it or add its flag. Everything else in the PRD is out of scope today.
 
 ## Stack
 - API: ASP.NET Core 10 minimal API in `src/CertExpiry.Api`, EF Core with SQLite.

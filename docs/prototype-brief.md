@@ -19,7 +19,7 @@ Note: the Guide refers to a lean PRD and a wireframe brief that are not in this 
 
 ## Screens
 
-### S1. Learner expiry view with reminders (dashboard section) — Epics E1 and E3, flags `learnerExpiryView`, `reminderRules`
+### S1. Learner expiry view with reminders (dashboard section) — Epic E1 (flag `learnerExpiryView`). The reminder marker is E3, out of scope for the build (2026-12-11); the prototype still shows it
 - Lists certifications expiring in the next 90 days, soonest first.
 - Row: certification name, expiry date, days left, urgency indicator, **Renew** button.
 - Reminder: a row shows a reminder marker ("7-day", "30-day" or "60-day") once the certification reaches 60, 30 or 7 days before expiry, but only for certification types with reminders turned on (S3). This marker is the notification. There is no separate notification list, email or SMS.
