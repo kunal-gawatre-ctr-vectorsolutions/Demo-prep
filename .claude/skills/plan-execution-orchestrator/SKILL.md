@@ -1,6 +1,6 @@
 ---
 name: plan-execution-orchestrator
-description: Turns an approved implementation or execution plan into an orchestrated build. Reads the plan, builds an orchestration plan (waves, worktrees, file ownership), then drives sub-agents through tests-first development, implementation, unit-test and defect-fix loops, code and security review, and Playwright QA, and reports with evidence. Use when the user gives an implementation or execution plan (and optionally a PRD or QA plan) and asks to execute it end to end, build it with sub-agents, or run implementation through QA. Does not push, merge or open PRs without approval.
+description: Turns an approved implementation or execution plan into an orchestrated build. Reads the plan, builds an orchestration plan (waves, worktrees, file ownership), then drives sub-agents through tests-first development, implementation, unit-test and defect-fix loops, code and security review, Playwright QA, and security testing, and reports with evidence. Use when the user gives an implementation or execution plan (and optionally a PRD or QA plan) and asks to execute it end to end, build it with sub-agents, or run implementation through QA. Does not push, merge or open PRs without approval.
 argument-hint: <path-to-implementation-or-execution-plan> [--epics E1,E2] [--qa <QA test plan path>] [--plan-only]
 ---
 
@@ -8,7 +8,7 @@ argument-hint: <path-to-implementation-or-execution-plan> [--epics E1,E2] [--qa 
 
 You are the orchestrator. Input: `$ARGUMENTS`. If no plan is given, ask for one and stop.
 
-**You coordinate; sub-agents do the work.** Playwright is the QA tool used in the final phase against the running app. It is not the orchestrator. If the user meant something else by "Playwright as orchestrator", ask before continuing.
+**You coordinate; sub-agents do the work.** Playwright is the QA tool used in the QA phase against the running app. It is not the orchestrator. If the user meant something else by "Playwright as orchestrator", ask before continuing.
 
 `--plan-only` stops after Phase 0 and returns the orchestration plan.
 
@@ -37,7 +37,7 @@ You are the orchestrator. Input: `$ARGUMENTS`. If no plan is given, ask for one 
 
 ## Phase 1: Tests first (per epic, parallel across independent epics)
 
-Spawn a **test-author** agent per epic in that epic's worktree. Brief: the acceptance criteria, QA scenarios, seed data, test conventions of the repo, and the rule that it writes failing tests only, no production code. Then run the tests yourself and confirm they **fail for the right reason** (missing behaviour, not compile or setup errors). Show the red output. If setup is broken (for example flags cannot be enabled in tests), that infrastructure fix is its own first task.
+Spawn a **test-author** agent per epic in that epic's worktree. Brief: the acceptance criteria, QA scenarios, seed data, test conventions of the repo, and the rule that it writes failing tests only, no production code. The tests include security cases for every new or changed endpoint (the list in Phase 6). Then run the tests yourself and confirm they **fail for the right reason** (missing behaviour, not compile or setup errors). Show the red output. If setup is broken (for example flags cannot be enabled in tests), that infrastructure fix is its own first task.
 
 ## Phase 2: Implement
 
@@ -54,7 +54,7 @@ Also run the baseline suite: any test that passed at baseline and fails now is a
 
 For each epic, once green:
 1. Spawn **reviewer** agents with a fresh view of the diff (use specialised review agents if the environment lists them, for example code, silent-failure and test-coverage reviewers; otherwise general-purpose reviewers). Give them the diff and the plan, not your conclusions.
-2. Run the repo's required security review (for example `/security-review`) if `CLAUDE.md` requires it.
+2. Always run a security review of the diff (`/security-review`, or the repo's required equivalent), even if `CLAUDE.md` does not ask for it.
 3. Triage findings: real defect, already-known pre-existing issue, or not applicable. Send real defects to a **defect-fix** agent (max 2 rounds), then re-run tests and re-review the changed lines.
 4. Record findings you did not fix and why.
 
@@ -67,7 +67,23 @@ For each epic, once green:
 5. Each failure is classified: **product defect**, **test defect**, **environment**, or **plan/PRD gap**. Product defects go to a defect-fix agent (max 3 rounds) and the failing test plus the unit suite are re-run. Test defects are fixed only with your approval of the reasoning. Plan/PRD gaps are reported to the user, not worked around.
 6. Always leave feature flags in the state the repo requires (for example off when merging). Tests turn them on through test configuration, not by editing the committed flag file.
 
-## Phase 6: Wrap-up
+## Phase 6: Security testing
+
+Phase 4 reads the code; this phase attacks the running behaviour. Test only the local app started from the integration worktree, with seed data. Never run these against shared, staging or production environments.
+
+1. Spawn a **security-tester** agent with the endpoint list, roles, seed users and repo rules. For each new or changed endpoint it writes and runs automated tests, covering what applies:
+   - **Authentication:** missing, unknown or deactivated user is refused.
+   - **Authorization:** each role gets only what it is allowed, for reads and writes.
+   - **Object access:** a user cannot read or change another user's or tenant's records by changing an ID.
+   - **Input validation:** bad types, out-of-range values, oversized input, injection strings and extra fields (mass assignment).
+   - **Data exposure:** responses and errors carry no extra personal data, secrets or stack traces.
+   - **Feature flags:** with the flag off, endpoints return the repo's expected status and the UI hides the section.
+2. Run the dependency and secret checks: the package manager's audit commands (for example `dotnet list package --vulnerable --include-transitive`, `npm audit`) and a scan of the diff for committed credentials. Report a check that could not run as not run, not as passed.
+3. Run the security tests yourself and read the result.
+4. Send real defects to a **defect-fix** agent (max 3 rounds), then re-run the security tests and the unit suite. A security defect still open is reported first in the final report and is never silently accepted.
+5. Findings that predate this change, or follow from a deliberate repo choice (such as a fake sign-in in a sandbox), are listed separately and not fixed without approval.
+
+## Phase 7: Wrap-up
 
 - Final full run in the integration worktree: unit, typecheck, e2e. Show the output.
 - Prepare, but do not send: commit messages, the PR body filled from the repo's PR template (epic, flag, decisions used, tests written first, review status).
@@ -85,4 +101,4 @@ Do not hand a sub-agent your hypothesis as fact. Pass failure output, not your d
 
 ## Final report
 
-Return a status table, one row per task or epic, with: plan task ID, phase reached, evidence (command and result), unresolved items, and links to branches or worktrees. Then: baseline vs final test counts, review findings fixed vs open, QA results (passed, failed, manual-only, blocked), decisions needed from the user, and the next approval you need (push, PR, merge). State plainly what was **not** verified.
+Return a status table, one row per task or epic, with: plan task ID, phase reached, evidence (command and result), unresolved items, and links to branches or worktrees. Then: baseline vs final test counts, review findings fixed vs open, QA results (passed, failed, manual-only, blocked), security test results (passed, failed, not run, open findings), decisions needed from the user, and the next approval you need (push, PR, merge). State plainly what was **not** verified.
