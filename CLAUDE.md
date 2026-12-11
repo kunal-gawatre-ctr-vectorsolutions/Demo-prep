@@ -3,9 +3,9 @@
 Sandbox repo for a 3-hour dry run of the agentic initiative workflow. The feature is fictional (Acme Learn). Nothing here ships.
 
 ## Read first
-- PRD: `docs/prd/02-prd.md`
+- PRD: `docs/prd/02-prd-official-template.md`
 - Decisions and today's slice: `docs/decisions.md`. If a decision is still PROPOSED, ask before building on it.
-- Only build E1, E2 and (stretch) E3. Everything else in the PRD is out of scope today.
+- Only build E1 and E2. E3 (dashboard reminder marker, flag `reminderRules`) is **out of scope** (set 2026-12-11): do not build it, test it or add its flag. Everything else in the PRD is out of scope today.
 
 ## Stack
 - API: ASP.NET Core 10 minimal API in `src/CertExpiry.Api`, EF Core with SQLite.
@@ -18,6 +18,11 @@ Sandbox repo for a 3-hour dry run of the agentic initiative workflow. The featur
 - Web: `cd web && npm run dev` (http://localhost:5173, proxies /api to the API)
 - Web checks: `cd web && npm run typecheck && npm test`
 - Browser tests: `cd web && npm run e2e` (starts both servers)
+
+## Branches
+- `develop` is the shared working branch. Everyone can commit and push to it, directly or by merging an epic branch into it. CI runs on every push to `develop`.
+- `main` is protected. Change it only by a pull request from `develop` (or an epic branch). CI must pass and one person other than the author must approve. Merge `develop` into `main` when its CI is green.
+- Keep `develop` working: pull before you push, run the tests first, never force-push, never delete it.
 
 ## Rules
 1. **Tests first.** Write failing tests from the PRD acceptance criteria (or QA's Given/When/Then scenarios), then the code. Run them and show they fail before implementing.
